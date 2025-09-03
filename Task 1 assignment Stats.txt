@@ -1,0 +1,110 @@
+Task: This assessment is intended to conduct exploratory data analysis (EDA) on a marketing campaign 
+dataset from a telecommunication company. A telecommunication company recently launched a 
+marketing campaign to promote the adoption of their new subscription plan among customers. The 
+company seeks assistance in gaining a comprehensive understanding of their customers and 
+identifying the customer segments that display the highest responsiveness to marketing campaigns.
+The dataset is available on Canvas. The response variable, subscribed, indicates whether the client 
+subscribed to a new plan, which was the objective of the campaign.
+The dataset may have issues such missing information and data errors. Identifying and handling such 
+issues is part of the assessment.
+The requirements involve applying a minimum of three distinct exploratory data analysis techniques to 
+gain preliminary insights from the data.
+ For the assessment task, you are required to submit a report that includes the following 
+elements as a minimum requirement:
+ Problem formulation. It should incorporate a comprehensive discussion of the analysis 
+context, the specific problem at hand, the pertinent questions, and hypotheses to be 
+addressed. (Criteria 1: CILO 2.2)
+ Data preprocessing. Your report should encompass a comprehensive and informative 
+overview of the dataset. It is essential to ensure that the dataset is error-free and 
+undergoes accurate processing before analysis. Furthermore, it is crucial to provide a 
+concise description of the data processing steps undertaken. (Criteria 2: CILO 2.4)
+ Exploratory data analysis (EDA). It involves a comprehensive examination of relevant 
+variables both individually and in relation to each other. This is achieved through the use 
+of appropriate figures and descriptive statistics. During this process, you take note of all 
+data characteristics that are pertinent for model development. The results of the EDA are 
+clearly explained in terms of their relevance to the overall goal of the project. (Criteria 2:
+CILO 2.4)
+Finalise and submit the report:
+o Before submission, check for spelling and grammatical errors. (Criteria 3: CILO 
+3.1) 
+o Format the report to enhance readability, use headings and choose appropriate 
+fonts, etc. (Criteria 3: CILO 3.1)
+o Submit the report in Canvas in pdf format.
+Assessment Criteria:
+
+Criteria
+
+Clarity and brevity in explaining data issues, and the
+appropriateness of exploratory data analysis.
+
+Depth of insight and applying a minimum of three
+distinct exploratory data analysis techniques to gain
+preliminary insights from the data.
+
+Clarity and fluency in communicating your findings to a
+technical target audience.
+
+Weight (%)
+
+40
+
+SLO
+
+Justify
+statistical
+choices
+
+Apply
+statistical
+methods
+
+Justify
+statistical
+choices
+
+cILO
+
+Exploring, interpreting
+and visualising data
+
+Designing and
+managing data
+investigations
+
+Developing strategies
+for innovation
+
+Length: The submission must not exceed 7 pages, excluding the table of contents, title page, and references.
+Due: 11.59 pm Sunday 31 August 2025
+
+
+Citations: Proper referencing is mandatory (APA style preferred) for all externally sourced material.
+Submission Requirements:
+• All assignments need to be submitted via Canvas unless otherwise instructed
+• Submissions must include a title page with the subject, assessment task, student name(s) and IDs, date of 
+submission, and the title of the assessment
+• Please use the following file naming format for each submission:
+ For individual assignments: StudentName_AssignmentName_Date
+ For group assignments: TeamName_AssignmentName_Date
+• Please use embedded objects instead of linked objects for content sourced externally.
+Length penalties:
+Submissions exceeding task Length by more than 20% will be penalized (10% of the overall assessment mark). 
+Tables, figures, references, and appendices are not included in word limits.
+Plagiarism: 
+Assessments will be checked against both other students’ work and external sources for evidence of plagiarism. Any 
+confirmed cases of plagiarism may result in reduced marks for an assessment.
+Extensions and late penalties:
+If unavoidable circumstances arise, students can apply before the assignment due date for an extension of up to five 
+days by sending an email to the subject coordinator. This needs to outline the reason they are unable to submit on 
+time and include an outline of how far they have progressed with the assignment.
+ Extension requests submitted after the due date will only be considered in exceptional circumstances; note 
+that work, travel or hardware issues are not valid reasons. A new button in Canvas to request and 
+automatically approve 72-hour extensions within Canvas for most assessment types, except presentations.
+ Consistent late penalties practice across UTS – Unless formal extension dates are agreed upon in writing 
+each late submission will be penalised 5% per day for up to seven calendar days (i.e. a maximum of 35% 
+penalty). Submissions more than seven days late will not be marked and will receive a grade of zero.
+Special Consideration:
+Extensions of more than five days require a formal application for Special Consideration in accordance with university 
+policy.
+Minimum requirements:
+To meet the minimum requirement for the course, students must attain a minimum of 50% marks to pass

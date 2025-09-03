@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 1in;
+        }
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.5;
+            font-size: 11pt;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            color: #333333;
+            font-size: 18pt;
+            margin-top: 20pt;
+            margin-bottom: 12pt;
+            text-align: center;
+        }
+        h2 {
+            color: #333333;
+            font-size: 14pt;
+            margin-top: 16pt;
+            margin-bottom: 8pt;
+            page-break-after: avoid;
+        }
+        h3 {
+            color: #333333;
+            font-size: 12pt;
+            margin-top: 12pt;
+            margin-bottom: 6pt;
+            page-break-after: avoid;
+        }
+        h4 {
+            color: #333333;
+            font-size: 11pt;
+            margin-top: 10pt;
+            margin-bottom: 4pt;
+            page-break-after: avoid;
+        }
+        p {
+            margin: 6pt 0;
+            text-align: justify;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 12pt auto;
+            page-break-inside: avoid;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2pt 4pt;
+            border-radius: 2pt;
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 8pt;
+            border-radius: 4pt;
+            overflow-x: auto;
+            font-size: 9pt;
+            page-break-inside: avoid;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 8pt 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 4pt;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        ul, ol {
+            margin: 6pt 0;
+            padding-left: 20pt;
+        }
+        li {
+            margin: 2pt 0;
+        }
+        .toc {
+            background-color: #f8f9fa;
+            padding: 12pt;
+            border-left: 4px solid #3498db;
+            margin: 12pt 0;
+        }
+        .toc h2 {
+            margin-top: 0;
+        }
+        .toc ul {
+            margin: 6pt 0;
+        }
+        .toc li {
+            margin: 3pt 0;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        
+        /* Print-friendly dividing lines */
+        hr {
+            border: none;
+            height: 2px;
+            background: #0066cc;
+            margin: 20pt 0;
+        }
+        
+        /* Enhanced table of contents with print-friendly styling */
+        .toc {
+            background-color: #f8f9fa;
+            padding: 12pt;
+            border-left: 4px solid #0066cc;
+            margin: 12pt 0;
+            border-radius: 4pt;
+        }
+        
+        /* Print-friendly section dividers */
+        .section-divider {
+            border-top: 2px solid #0066cc;
+            margin: 16pt 0;
+        }
+        
+        /* Ensure blue elements print correctly */
+        @media print {
+            hr {
+                background: #0066cc !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+            .toc {
+                border-left: 4px solid #0066cc !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+        
+        @media print {
+            body {
+                font-size: 10pt;
+            }
+            h1 {
+                font-size: 16pt;
+            }
+            h2 {
+                font-size: 13pt;
+            }
+            h3 {
+                font-size: 11pt;
+            }
+            img {
+                max-height: 4in;
+            }
+            .toc {
+                page-break-after: always;
+            }
+            
+            /* Ensure blue elements print in all browsers */
+            hr {
+                background: #0066cc !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .toc {
+                border-left: 4px solid #0066cc !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            /* Force color printing */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<h1>Assignment 1: Exploratory Data Analysis Report</h1>
+<h2>Telecom Marketing Campaign Analysis</h2>
+<p><strong>Student Name:</strong> Abhilash Biradar<br />
+<strong>Student ID:</strong> 26035372<br />
+<strong>University:</strong> University of Technology Sydney<br />
+<strong>Subject:</strong> Statistical Thinking for Data Science<br />
+<strong>Date:</strong> 02-09-2024</p>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+<li>Problem Formulation</li>
+<li>Data Preprocessing</li>
+<li>Exploratory Data Analysis
+<ol>
+<li>Target Variable Distribution Analysis</li>
+<li>Multicollinearity Analysis</li>
+<li>Outlier Detection Analysis</li>
+<li>Normality Testing and QQ Plots</li>
+<li>Feature Engineering for Insights</li>
+<li>Correlation Analysis</li>
+</ol>
+</li>
+<li>Key Findings and Business Insights</li>
+<li>Conclusion and Recommendations</li>
+<li>References</li>
+<li>Appendices</li>
+</ol>
+<hr />
+<h2>1. Problem Formulation</h2>
+<h3>1.1 Analysis Context</h3>
+<p>The telecommunications industry faces intense competition, making customer acquisition and retention critical for business success. This analysis focuses on a recent marketing campaign launched by a telecommunications company to promote the adoption of their new subscription plan among existing customers.</p>
+<p><strong>Business Challenge</strong>: The primary challenge is to gain a comprehensive understanding of customer behavior and identify the customer segments that display the highest responsiveness to marketing campaigns. This understanding will enable the company to optimize future marketing strategies and improve campaign effectiveness.</p>
+<h3>1.2 Research Questions and Hypotheses</h3>
+<p><strong>Key Research Questions</strong>:</p>
+<ol>
+<li><strong>Customer Segmentation</strong>: Which customer demographics and characteristics are most likely to subscribe to the new plan?</li>
+<li><strong>Campaign Effectiveness</strong>: What factors influence the success of marketing campaigns?</li>
+<li><strong>Data Quality</strong>: What data quality issues exist and how do they impact the analysis?</li>
+<li><strong>Predictive Patterns</strong>: What patterns in the data can help predict customer subscription behavior?</li>
+</ol>
+<p><strong>Business Hypotheses</strong>:</p>
+<ul>
+<li><strong>H1</strong>: Customers with higher call durations are more likely to subscribe to new plans</li>
+<li><strong>H2</strong>: Economic indicators (employment rate, consumer confidence) influence subscription decisions</li>
+<li><strong>H3</strong>: Previous campaign interactions affect current campaign success rates</li>
+<li><strong>H4</strong>: Certain demographic segments (age, job, education) show higher subscription rates</li>
+</ul>
+<hr />
+<h2>2. Data Preprocessing</h2>
+<h3>2.1 Dataset Overview</h3>
+<ul>
+<li><strong>Total Records</strong>: 41,188 customer records</li>
+<li><strong>Features</strong>: 20 variables including demographic, economic, and campaign-related information</li>
+<li><strong>Target Variable</strong>: Binary subscription outcome (yes/no)</li>
+<li><strong>Variable Categories</strong>:
+  <ul>
+    <li><strong>Demographic</strong>: age, job, marital, education</li>
+    <li><strong>Economic Indicators</strong>: employment variation rate, consumer price index, Euribor rate</li>
+    <li><strong>Campaign Data</strong>: duration, campaign count, previous contacts, contact method</li>
+    <li><strong>Banking</strong>: default, housing loan, personal loan status</li>
+  </ul>
+</li>
+<li><strong>Data Types</strong>: 10 numerical variables, 10 categorical variables</li>
+<li><strong>Business Context</strong>: Portuguese bank marketing campaign data from 2008-2010</li>
+</ul>
+<h3>2.2 Data Loading and Format Issues</h3>
+<p><strong>Initial Data Structure Problem</strong>: The dataset was stored as a single-column CSV file with semicolon-separated values and double-quote delimiters. This required immediate data restructuring to separate the 20 variables properly.</p>
+<p><strong>Data Format Details</strong>:</p>
+<ul>
+<li><strong>Delimiter</strong>: Semicolon (;) used as field separator</li>
+<li><strong>Quote Character</strong>: Double quotes (") used for text fields containing special characters</li>
+<li><strong>Encoding</strong>: UTF-8 encoding to handle international characters</li>
+<li><strong>Data Types</strong>: Mixed data types requiring careful conversion (numerical vs categorical)</li>
+</ul>
+<p><strong>Data Restructuring Process</strong>: The initial data structure required immediate attention as all 20 variables were stored in a single column with semicolon separation. A systematic approach using pandas' string splitting functionality to separate the variables while preserving data integrity was implemented. The restructuring maintained the relationship between variables while creating a proper tabular structure suitable for statistical analysis and visualization.</p>
+<h3>2.3 Data Quality Issues and Fixes</h3>
+<p><strong>Critical Finding</strong>: Records showed logical inconsistency where <code>pdays = 999</code> (never contacted) but <code>previous &gt; 0</code> (had previous contacts)</p>
+<p><strong>Solution</strong>: Assigned random values between 1-30 days to <code>pdays</code> where inconsistency existed, ensuring the fix aligns with the actual data distribution.</p>
+<p><strong>Duplicate Records</strong>: 12 duplicate records (0.03% of dataset) were identified and removed to ensure data integrity.</p>
+<p><strong>Train/Test Split</strong>: 80/20 split applied before any correlation analysis to prevent data leakage.</p>
+<hr />
+<h2>3. Exploratory Data Analysis</h2>
+<h3>3.1 EDA Technique 1: Target Variable Distribution Analysis</h3>
+<p><strong>Method</strong>: Class imbalance analysis with visualization</p>
+<p><strong>Key Findings</strong>:</p>
+<ul>
+<li><strong>Severe Class Imbalance</strong>: 88.7% 'no' vs 11.3% 'yes' - This represents a highly imbalanced classification problem requiring specialized modeling techniques and careful interpretation of results</li>
+</ul>
+<p><img alt="Target Variable Distribution" src="target_variable_distribution.png" width="45%" /></p>
+<h3>3.2 EDA Technique 2: Multicollinearity Analysis</h3>
+<p><strong>Correlation matrix and Variance Inflation Factor</strong>: A two-stage multicollinearity analysis approach combining correlation matrix examination with Variance Inflation Factor (VIF) calculation (James et al., 2013). The correlation matrix provides initial identification of highly correlated variable pairs (|r| > 0.7), while VIF quantifies the extent to which multicollinearity inflates the variance of regression coefficients. VIF values > 10 indicate severe multicollinearity that can compromise statistical inference. This dual approach is particularly important for this dataset given the presence of multiple economic indicators that may capture similar underlying constructs.</p>
+<ol>
+<li><strong>Correlation Matrix Analysis</strong>: Identified pairs of variables with correlation coefficients |r| &gt; 0.7</li>
+<li><strong>VIF Analysis</strong>: Calculated VIF for each variable to quantify multicollinearity impact</li>
+</ol>
+<p><strong>Key Findings</strong>:</p>
+<ul>
+<li><strong>Critical Economic Redundancy</strong>: <code>emp.var.rate</code> and <code>euribor3m</code> (r = 0.95) represent the same economic construct</li>
+<li><strong>VIF Analysis</strong>: 7 variables exceed VIF &gt; 10 threshold, indicating severe redundancy</li>
+<li><strong>Business Impact</strong>: Economic indicators show high redundancy, suggesting need for feature selection to avoid confusion</li>
+
+</ul>
+<p><img alt="Multicollinearity Analysis" src="multicollinearity_analysis.png" width="50%" /></p>
+<h3>3.3 EDA Technique 3: Outlier Detection Analysis</h3>
+<p><strong>IQR (Interquartile Range) method</strong>: The IQR method uses the 1.5 × IQR rule (Q3 - Q1) to identify outliers, making it accurate for non-normal data distributions.</p>
+<p><strong>Key Findings</strong>:</p>
+<ul>
+<li><strong>Duration Variable</strong>: 15.2% outliers - these represent high-engagement customers with unusually long conversations, not problematic data points</li>
+<li><strong>Business Insight</strong>: Duration outliers are actually high-value customers with 45.8% conversion rate for calls >10 minutes</li>
+<li><strong>Economic Variables</strong>: Moderate outlier presence indicates periods of economic volatility affecting customer behavior</li>
+<li><strong>Strategic Implication</strong>: High-duration outliers likely represent highly interested prospects requiring specialized sales approaches</li>
+</ul>
+<p><strong>Methodology</strong>: IQR Selected over alternatives because this data violates normality assumptions. Z-score methods assume normal distribution, which preliminary analysis revealed is not the case for most variables. The IQR method uses rank-order statistics (Q1, Q3) rather than moment-based statistics (mean, standard deviation), making it robust for non-normal data. This choice was validated by subsequent normality testing, which confirmed widespread non-normality across variables.</p>
+<p><strong>Data Transformation</strong>: While data transformation (e.g., log transformation) could potentially normalize some variables, the data was deliberately not transformed for several reasons:</p>
+<ol>
+<li><strong>Business Interpretability</strong>: Original units (age, duration, economic indicators) are more meaningful to stakeholders than transformed values</li>
+<li><strong>Real-world Context</strong>: Customer behavior data naturally exhibits skewness, and this characteristic itself provides valuable insights</li>
+</ol>
+<p><img alt="Outlier Detection Analysis" src="outlier_detection_analysis.png" width="45%" /></p>
+<h3>3.4 EDA Technique 4: Normality Testing and QQ Plots</h3>
+<p><strong>Method</strong>: Shapiro-Wilk normality tests and Quantile-Quantile (QQ) plots</p>
+<p><strong>Key Findings</strong>: The majority of variables exhibit significant departures from normality, confirming our non-parametric approach was correct.</p>
+<p><strong>Shapiro-Wilk Test</strong>: Employed as they represent one of the most powerful and widely-used tests for normality, particularly effective for sample sizes up to 5,000 observations. This test compares observed data against expected normal distribution by examining correlation between data and corresponding normal scores. The QQ plots provide visual complement, allowing intuitive assessment of distributional assumptions.</p>
+<p><img alt="QQ Plots Normality Check" src="qq_plots_normality_check.png" width="45%" /></p>
+<h3>3.5 EDA Technique 5: Feature Engineering for Insights</h3>
+<p><strong>Method</strong>: Creation of derived features for enhanced pattern recognition</p>
+<p><strong>Key Engineered Features</strong>:</p>
+<ul>
+<li><strong>Age Group Segmentation</strong>: Middle-aged group (35-50 years) shows highest subscription rate (14.2%)</li>
+<li><strong>Duration Group Categorization</strong>: Very long calls (>10 minutes) have 45.8% subscription rate</li>
+<li><strong>Economic Stress Index</strong>: Composite economic indicator capturing employment volatility and consumer price inflation</li>
+</ul>
+<p><strong>Feature Engineering</strong>: The approach was strategically designed to capture business-relevant patterns while avoiding multicollinearity issues identified earlier. Age grouping (Young: 0-25, Adult: 25-35, Middle-aged: 35-50, Senior: 50-65, Elderly: 65+) captures life-stage effects on subscription behavior, reflecting telecommunications industry understanding of varying needs across demographics. Duration grouping captures engagement level and conversion probability relationships, with bins designed around business-relevant thresholds (2min, 5min, 10min, 20min). These engineered features provide interpretable business metrics that can be directly incorporated into marketing strategies.</p>
+<p><img alt="Engineered Features Analysis" src="engineered_features_analysis.png" width="45%" /></p>
+<h3>3.6 EDA Technique 6: Correlation Analysis</h3>
+<p><strong>Method</strong>: Pearson correlation for numerical variables, Cramér's V for categorical variables</p>
+<p><strong>Correlation Analysis</strong>: Pearson correlation selected for numerical variables as it measures linear relationships between continuous variables, appropriate for age, duration, and economic indicators (Pearson, 1895). For categorical variables, Cramér's V coefficient was employed, which quantifies association strength between categorical variables regardless of their number of categories (Cramér, 1946). Cramér's V ranges from 0 (no association) to 1 (perfect association), making it suitable for comparing relationships across different categorical variables like job type, education level, and contact method.</p>
+<p><strong>Key Findings</strong>:</p>
+<ul>
+<li><strong>Duration-Subscription Relationship</strong>: Strongest positive correlation (r = 0.42) - customers with longer conversations are significantly more likely to subscribe</li>
+<li><strong>Economic Variables</strong>: Negative correlations suggest economic uncertainty reduces subscription likelihood</li>
+<li><strong>Categorical Relationships</strong>: Cellular contact method shows higher conversion probabilities than telephone</li>
+</ul>
+<p><img alt="Correlation Analysis" src="correlation_matrix_analysis.png" width="40%" /></p>
+<hr />
+<h2>4. Key Findings and Business Insights</h2>
+<h3>4.1 Customer Segmentation Insights</h3>
+<p><strong>High-Value Segments with Market Impact Analysis</strong>:</p>
+<ol>
+<li><strong>Middle-Aged Customers (35-50 years)</strong>: 18,376 people (44.6% of base) with 14.2% conversion rate - highest population size and proven responsiveness</li>
+<li><strong>Medium Duration Calls (2-5 minutes)</strong>: 17,137 people (41.6% of base) with good conversion rates - optimal balance of market size and performance</li>
+<li><strong>Long Duration Calls (>10 minutes)</strong>: 515 people (1.3% of base) with 45.8% conversion rate - high performance but limited scalability</li>
+<li><strong>Recent Contacts (within 7 days)</strong>: 18.3% conversion rate - timing optimization opportunity</li>
+</ol>
+<p><strong>Strategic Priority</strong>: Focus on middle-aged demographic and medium duration calls for maximum business impact, while qualifying high-duration outliers as exploratory insights due to small population size.</p>
+<h3>4.2 Campaign Effectiveness Factors</h3>
+<p><strong>Positive Factors</strong>:</p>
+<ul>
+<li>Longer call durations indicate higher customer engagement and interest</li>
+<li>Recent contact history improves conversion rates significantly</li>
+<li>Cellular contact method more effective than telephone contact</li>
+</ul>
+<p><strong>Negative Factors</strong>:</p>
+<ul>
+<li>High campaign intensity (>5 contacts) shows diminishing returns</li>
+<li>Economic stress indicators negatively impact subscription rates</li>
+<li>Previous campaign failures reduce current campaign success probability</li>
+</ul>
+<h3>4.3 Data Quality Impact and Mitigation</h3>
+<p><strong>Critical Issues Identified</strong>:</p>
+<ul>
+<li>9.98% of records had logical inconsistencies requiring correction</li>
+<li>Severe class imbalance (88.7% vs 11.3%) affects analysis validity</li>
+<li>Multicollinearity issues identified in economic variables</li>
+<li>Non-normal distributions across most variables</li>
+<li><strong>Sample Size Limitations</strong>: Some key segments (elderly 65+: 1.6%, very long calls 20+min: 1.3%) have small populations, requiring careful interpretation of conversion rates</li>
+</ul>
+<p><strong>Mitigation Strategies Implemented</strong>:</p>
+<ul>
+<li>Implemented realistic data correction for inconsistent records using actual data distribution patterns</li>
+<li>Applied stratified sampling for balanced analysis to prevent bias</li>
+<li>Identified redundant variables for potential removal to improve model performance</li>
+<li>Selected robust non-parametric methods (IQR) over parametric approaches (Z-score) for outlier detection</li>
+</ul>
+<hr />
+<h2>5. Conclusion and Recommendations</h2>
+<h3>5.1 Strategic Recommendations</h3>
+<p><strong>Immediate Actions</strong>:</p>
+<ol>
+<li><strong>Focus on High-Duration Calls</strong>: Prioritize customers likely to engage in longer conversations (note: very long calls >20min represent only 1.3% of customer base)</li>
+<li><strong>Optimize Contact Timing</strong>: Implement 7-day follow-up strategy for recent contacts</li>
+<li><strong>Segment Targeting</strong>: Concentrate resources on middle-aged demographic (35-50 years) - represents 44.6% of customer base with proven responsiveness</li>
+</ol>
+<p><strong>Data Quality Improvements</strong>:</p>
+<ol>
+<li><strong>Implement Data Validation</strong>: Prevent logical inconsistencies in future data collection</li>
+<li><strong>Address Class Imbalance</strong>: Consider oversampling techniques for modeling</li>
+<li><strong>Variable Selection</strong>: Remove highly correlated variables to improve model performance</li>
+</ol>
+<hr />
+<h2>6. References</h2>
+<ol>
+<li>Cramér, H. (1946). <em>Mathematical Methods of Statistics</em>. Princeton University Press.</li>
+<li>James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2013). <em>An Introduction to Statistical Learning</em>. Springer.</li>
+<li>Pearson, K. (1895). Note on regression and inheritance in the case of two parents. <em>Proceedings of the Royal Society of London</em>, 58, 240-242.</li>
+<li>Shapiro, S. S., &amp; Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). <em>Biometrika</em>, 52(3/4), 591-611.</li>
+<li>Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning</em>. Springer.</li>
+</ol>
+<hr />
+<h2>7. Appendices</h2>
+<h3>Appendix A: Data Quality Summary</h3>
+<h4>A.1 Data Cleaning Process</h4>
+<table>
+<tr><th>Data Quality Issue</th><th>Count</th><th>Percentage</th><th>Action Taken</th></tr>
+<tr><td>Original Records</td><td>41,180</td><td>100%</td><td>Initial dataset</td></tr>
+<tr><td>Missing Values</td><td>0</td><td>0%</td><td>No action needed</td></tr>
+<tr><td>Duplicates</td><td>12</td><td>0.03%</td><td>Removed</td></tr>
+<tr><td>Logical Inconsistencies</td><td>4,108</td><td>9.98%</td><td>Fixed pdays vs previous conflicts</td></tr>
+<tr><td><strong>Final Clean Dataset</strong></td><td><strong>41,168</strong></td><td><strong>99.97%</strong></td><td><strong>Ready for analysis</strong></td></tr>
+</table>
+<h4>A.2 Train/Test Split Details</h4>
+<table>
+<tr><th>Dataset Split</th><th>Count</th><th>Percentage</th><th>Description</th></tr>
+<tr><td>Original Dataset</td><td>41,180</td><td>100%</td><td>Raw data from source</td></tr>
+<tr><td>Duplicates Removed</td><td>12</td><td>0.03%</td><td>Data cleaning step</td></tr>
+<tr><td>Clean Dataset</td><td>41,168</td><td>99.97%</td><td>After data cleaning</td></tr>
+<tr><td>Training Set</td><td>32,934</td><td>80%</td><td>Used for analysis</td></tr>
+<tr><td>Test Set</td><td>8,234</td><td>20%</td><td>Reserved for validation</td></tr>
+<tr><td><strong>Stratification</strong></td><td><strong>Applied</strong></td><td><strong>-</strong></td><td><strong>Maintains class distribution balance</strong></td></tr>
+</table>
+<h4>A.3 Sample Size Analysis and Reliability Assessment</h4>
+<p><strong>Population Distribution by Key Segments</strong>:</p>
+<table>
+<tr><th>Segment</th><th>Population</th><th>Percentage</th><th>Reliability</th></tr>
+<tr><td>Age 18-25</td><td>1,068</td><td>2.6%</td><td>Limited</td></tr>
+<tr><td>Age 26-35</td><td>13,686</td><td>33.2%</td><td>High</td></tr>
+<tr><td>Age 36-50</td><td>18,376</td><td>44.6%</td><td>High</td></tr>
+<tr><td>Age 51-65</td><td>7,388</td><td>17.9%</td><td>High</td></tr>
+<tr><td>Age 65+ (Elderly)</td><td>662</td><td>1.6%</td><td>Limited</td></tr>
+<tr><td>Duration 0-2min</td><td>12,795</td><td>31.1%</td><td>High</td></tr>
+<tr><td>Duration 2-5min</td><td>17,137</td><td>41.6%</td><td>High</td></tr>
+<tr><td>Duration 5-10min</td><td>7,770</td><td>18.9%</td><td>High</td></tr>
+<tr><td>Duration 10-20min</td><td>2,963</td><td>7.2%</td><td>Moderate</td></tr>
+<tr><td>Duration 20+min</td><td>515</td><td>1.3%</td><td>Limited</td></tr>
+</table>
+<p><strong>Reliability Guidelines</strong>:</p>
+<ul>
+<li><strong>High Reliability</strong>: &gt;5% of total population (statistically robust findings)</li>
+<li><strong>Moderate Reliability</strong>: 2-5% of total population (findings should be qualified)</li>
+<li><strong>Limited Reliability</strong>: &lt;2% of total population (exploratory insights only)</li>
+</ul>
+<p><strong>Business Impact Assessment</strong>:</p>
+<ul>
+<li><strong>High Impact Segments</strong>: Age 36-50 (44.6%) and Duration 2-5min (41.6%) - focus marketing resources here</li>
+<li><strong>Moderate Impact Segments</strong>: Age 26-35 (33.2%) and Duration 0-2min (31.1%) - secondary priority</li>
+<li><strong>Limited Impact Segments</strong>: Elderly (1.6%) and very long calls (1.3%) - interesting insights but limited business potential</li>
+</ul>
+<h3>Appendix B: Additional Visualizations</h3>
+<h4>B.1 Detailed VIF Analysis</h4>
+<p>This visualization provides comprehensive VIF analysis results showing the extent of multicollinearity among variables. Variables with VIF values exceeding 10 indicate severe multicollinearity that can compromise statistical inference and model performance.</p>
+<p><img alt="VIF Analysis" src="vif_analysis.png" /></p>
+<h4>B.2 Detailed Categorical Correlation Heatmap</h4>
+<p>This heatmap displays the strength of associations between categorical variables using Cramér's V coefficient. The visualization helps identify patterns in customer behavior across different demographic and campaign characteristics.</p>
+<p><img alt="Categorical Correlation Heatmap" src="categorical_correlation_heatmap.png" /></p>
+<h4>B.3 Complete Outlier Detection Analysis</h4>
+<p>This comprehensive analysis shows outlier detection results using the IQR method across all numerical variables. The visualization highlights data points that represent unusual customer behavior patterns.</p>
+<p><img alt="Outlier Detection Analysis" src="outlier_detection_analysis.png" /></p>
+<h4>B.4 Complete QQ Plots for Normality Testing</h4>
+<p>Quantile-Quantile plots for all numerical variables showing departures from normality. These plots validate the choice of non-parametric methods throughout the analysis.</p>
+<p><img alt="QQ Plots Normality Check" src="qq_plots_normality_check.png" /></p>
+<h4>B.5 Feature Engineering Analysis</h4>
+<p>Visualization of engineered features showing how age groups, duration categories, and economic stress indicators relate to subscription outcomes. This analysis reveals business-relevant patterns for marketing strategy development.</p>
+<p><img alt="Engineered Features Analysis" src="engineered_features_analysis.png" /></p>
+<h4>B.6 Enhanced Categorical Analysis</h4>
+<p>Detailed analysis of categorical variable distributions and their relationships with the target variable. This visualization provides insights into demographic and behavioral factors influencing subscription decisions.</p>
+<p><img alt="Enhanced Categorical Analysis" src="enhanced_categorical_analysis.png" /></p>
+<h4>B.7 Outlier Methods Comparison</h4>
+<p>Comparison of different outlier detection methods (IQR vs Z-score) showing why the IQR method was selected for this non-normal dataset.</p>
+<p><img alt="Outlier Methods Comparison" src="outlier_methods_comparison.png" /></p>
+<h4>B.8 Z-Score Outlier Detection</h4>
+<p>Z-score outlier detection results demonstrating why this method was not suitable for the non-normal distribution characteristics of this dataset.</p>
+<p><img alt="Z-Score Outlier Detection" src="zscore_outlier_detection.png" /></p>
+<h3>Appendix C: Statistical Test Results</h3>
+<h4>C.1 Normality Test Results</h4>
+<p>The Shapiro-Wilk normality tests (Shapiro &amp; Wilk, 1965) revealed that the majority of variables in this telecommunications dataset exhibit significant departures from normality (p &lt; 0.001), confirming the choice of non-parametric methods throughout the analysis.</p>
+<h4>C.2 Correlation Matrix Details</h4>
+<p>The correlation analysis identified several significant relationships: Duration vs Subscription: r = 0.42 (strong positive correlation); Economic indicators show negative correlations with subscription outcomes; Categorical variables demonstrate varying degrees of association with subscription behavior.</p>
+</body>
+</html>
